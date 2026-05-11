@@ -177,6 +177,20 @@ class AskRequest(BaseModel):
     access_profile: str = "sales_read"
 
 
+@app.get("/")
+def root():
+    return {
+        "app": "NLP SQL Demo",
+        "version": "0.1.0",
+        "endpoints": {
+            "health": "/health",
+            "context": "/api/context?access_profile=sales_read",
+            "ask": "POST /api/ask",
+        },
+        "example": "POST /api/ask with JSON body: {\"question\": \"top customers by revenue\", \"access_profile\": \"sales_read\"}",
+    }
+
+
 @app.get("/health")
 def health():
     try:
